@@ -27,12 +27,18 @@ const TaskList = () => {
 
     const handleCompleteTask = (id) => {
         setToDoList(previousItems => (
-            previousItems.map(item => (
-                item.id === id ?
-                    { ...item, completed: !item.completed } :
-                    item
+            previousItems.map(currentTask => (
+                currentTask.id === id ?
+                    { ...currentTask, completed: !currentTask.completed } :
+                    currentTask
             ))
         ))
+    }
+
+    const handleDeleteTask = (id) => {
+        setToDoList((previousItems => {
+            return previousItems.filter((currentTask) => currentTask.id !== id)
+        }))
     }
 
     return (
@@ -40,21 +46,20 @@ const TaskList = () => {
             <form onSubmit={handleAddToDo}>
                 <input type='text' value={toDoTask} onChange={handleToDo} />
 
-                <button >submit</button>
+                <button>submit</button>
             </form>
 
             {toDoList.map(currentToDo => (
                 <>
-                    {/* <p >{toDo.description}</p> */}
+                    {/* <p >{currentToDo.description}</p> */}
                     <Task
                         toDo={currentToDo}
                         key={currentToDo.id}
                         handleCompleteTask={handleCompleteTask}
+                        handleDeleteTask={handleDeleteTask}
                     />
                 </>
             ))}
-
-
 
         </div>
     )
